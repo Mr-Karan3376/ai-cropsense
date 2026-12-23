@@ -1,0 +1,112 @@
+/* Farmer-Friendly Satellite Precision Agriculture UI for AI CropSense */
+:root {
+  --bg: #f2f7f3;
+  --surface: #ffffff;
+  --surface-alt: #f8faf8;
+  --primary: #15803d;
+  --primary-hover: #166534;
+  --primary-soft: #dcfce7;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5d1;
+  --radius: 14px;
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", "Nirmala UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+
+.navbar { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); color: #fff; padding: 13px 22px; position: sticky; top: 0; z-index: 60; box-shadow: 0 4px 14px rgba(0,0,0,0.14); }
+.nav-inner { max-width: 1340px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand-icon { width: 42px; height: 42px; border-radius: 11px; background: rgba(255,255,255,0.18); display: grid; place-items: center; font-size: 22px; }
+.brand h1 { font-size: 1.16rem; font-weight: 800; }
+.brand p { font-size: 0.76rem; opacity: 0.9; }
+
+.nav-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.lang-group { display: flex; background: rgba(255,255,255,0.16); padding: 3px; border-radius: 9px; gap: 3px; }
+.lang-btn { border: none; background: transparent; color: #fff; padding: 5px 9px; border-radius: 7px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+.lang-btn.active { background: #fff; color: #14532d; }
+.nav-pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 6px 11px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+.nav-pill:hover { background: rgba(255,255,255,0.28); }
+
+.container { max-width: 1340px; margin: 16px auto 52px; padding: 0 18px; }
+.guide-card { background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%); border: 1px solid #86efac; border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 8px; }
+.guide-step { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 0.82rem; }
+.guide-step strong { color: var(--primary-hover); display: block; margin-bottom: 2px; }
+
+.metrics-strip { display: flex; gap: 14px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 14px; margin-bottom: 14px; font-size: 0.8rem; color: var(--muted); }
+.metrics-strip strong { color: var(--primary-hover); }
+
+.tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.tab-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 9px 15px; border-radius: 11px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+.tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.main-grid { display: grid; grid-template-columns: 400px 1fr; gap: 18px; align-items: start; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 14px; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 18px; }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.card-title { font-size: 1.05rem; font-weight: 800; color: var(--primary-hover); }
+
+.kpi-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 13px; }
+.kpi-label { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+.kpi-val { font-size: 1.48rem; font-weight: 800; color: var(--primary); margin-top: 2px; }
+
+.field { margin-bottom: 10px; }
+.field label { display: block; font-size: 0.81rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+input[type="text"], input[type="number"], input[type="password"], select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.89rem; font-family: inherit; background: #fff; color: var(--text); }
+
+.btn-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+.btn { border: none; border-radius: 9px; padding: 9px 14px; font-size: 0.87rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-accent { background: var(--accent); color: #fff; }
+.btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+.btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+.sample-chip { border: 1px solid var(--border); background: var(--surface-alt); color: var(--primary-hover); padding: 5px 10px; border-radius: 16px; font-size: 0.77rem; font-weight: 700; cursor: pointer; }
+.sample-chip:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+/* Resilient Multi-Layer Satellite Map + Built-in Offline Farm Geo-Canvas */
+.map-shell { position: relative; height: 390px; width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0f172a; }
+#agri-map { width: 100%; height: 100%; z-index: 1; }
+#offline-farm-wrap { position: absolute; inset: 0; display: none; background: #0b1913; z-index: 5; }
+#offline-farm-wrap.active { display: block; }
+#offline-farm-canvas { width: 100%; height: 100%; cursor: crosshair; display: block; }
+#offline-farm-tip { position: absolute; bottom: 10px; left: 10px; right: 10px; background: rgba(15,23,42,0.92); color: #f8fafc; border: 1px solid #4ade80; border-radius: 9px; padding: 7px 12px; font-size: 0.8rem; }
+
+.banner { padding: 11px 14px; border-radius: 10px; font-weight: 700; font-size: 0.87rem; margin-bottom: 12px; }
+.banner-LOW { background: var(--primary-soft); color: var(--primary-hover); }
+.banner-MEDIUM { background: var(--accent-soft); color: #075985; }
+.banner-HIGH { background: var(--warn-soft); color: var(--warn); }
+.banner-CRITICAL { background: var(--danger-soft); color: var(--danger); border: 1px solid #fca5a5; }
+.banner-ok { background: var(--primary-soft); color: var(--primary-hover); }
+.banner-err { background: var(--danger-soft); color: var(--danger); }
+
+.chat-box { height: 310px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--surface-alt); margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+.msg { width: fit-content; max-width: 82%; padding: 9px 13px; border-radius: 11px; font-size: 0.89rem; white-space: pre-wrap; word-break: break-word; }
+.msg-user { background: var(--primary); color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
+.msg-ai { background: #fff; border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 3px; }
+
+.chart-box { position: relative; height: 220px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--border); }
+th { background: var(--surface-alt); color: var(--muted); font-size: 0.74rem; text-transform: uppercase; }
+
+.modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.58); display: none; place-items: center; z-index: 100; padding: 16px; }
+.modal-backdrop.open { display: grid; }
+.modal-card { background: #fff; border-radius: 14px; padding: 22px; width: 100%; max-width: 450px; }
+
+@media (max-width: 960px) { .main-grid { grid-template-columns: 1fr; } }

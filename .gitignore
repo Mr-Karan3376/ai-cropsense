@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+artifacts/cropsense.db
+.vscode/
+.DS_Store
+*.zip
